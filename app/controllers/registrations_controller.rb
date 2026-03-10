@@ -2,8 +2,10 @@ class RegistrationsController < ApplicationController
   before_action :set_registration, only: [ :step1, :step2, :step3, :update ]
 
   def new
-    registration = Registration.create(current_step: 1)
-    redirect_to step1_registration_path(registration)
+    registration = Registration.new(current_step: 1)
+    registration.save(validate: false)
+
+    redirect_to step1_registration_path(registration.id)
   end
 
   def step1
@@ -40,6 +42,7 @@ class RegistrationsController < ApplicationController
 
   def registration_params
     params.require(:registration).permit(
+      :current_step,
       :name,
       :birthdate,
       :email,

@@ -19,7 +19,8 @@ Rails.application.routes.draw do
       get :step1
       get :step2
       get :step3
-      patch :update
     end
   end
+
+  patch "/registrations/:id", to: "registrations#update", as: :update_registration
 end

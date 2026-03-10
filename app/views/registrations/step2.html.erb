@@ -1,0 +1,34 @@
+<h2>Passo 2 - Endereço</h2>
+
+<%= form_with model: @registration, url: update_registration_path(@registration), method: :patch do |f| %>
+
+<%= f.hidden_field :current_step, value: 2 %>
+
+<div>
+<%= f.label :street, "Rua" %>
+<%= f.text_field :street %>
+</div>
+
+<div>
+<%= f.label :number, "Número" %>
+<%= f.text_field :number %>
+</div>
+
+<div>
+<%= f.label :cep, "CEP" %>
+<%= f.text_field :cep %>
+</div>
+
+<div>
+<%= f.label :city, "Cidade" %>
+<%= f.text_field :city %>
+</div>
+
+<div>
+<%= f.label :state, "Estado" %>
+<%= f.text_field :state %>
+</div>
+
+<%= f.submit "Próximo" %>
+
+<% end %>

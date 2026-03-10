@@ -1,0 +1,26 @@
+<h2>Passo 1 - Dados pessoais</h2>
+
+<%= form_with model: @registration,
+              url: update_registration_path(@registration),
+              method: :patch do |f| %>
+
+<%= f.hidden_field :current_step, value: 1 %>
+
+<div>
+  <%= f.label :name, "Nome Completo" %>
+  <%= f.text_field :name %>
+</div>
+
+<div>
+  <%= f.label :birthdate, "Data de nascimento" %>
+  <%= f.date_field :birthdate %>
+</div>
+
+<div>
+  <%= f.label :email %>
+  <%= f.email_field :email %>
+</div>
+
+<%= f.submit "Próximo" %>
+
+<% end %>
