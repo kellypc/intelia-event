@@ -11,4 +11,15 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   # root "posts#index"
+  # Rails.application.routes.draw do
+  root "registrations#new"
+
+  resources :registrations, only: [] do
+    member do
+      get :step1
+      get :step2
+      get :step3
+      patch :update
+    end
+  end
 end
