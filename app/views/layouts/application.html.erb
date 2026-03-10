@@ -33,6 +33,11 @@
     </nav>
 
     <div class="container" style="margin-top:40px;">
+      <% if notice %>
+        <div class="card-panel green lighten-4 green-text text-darken-4">
+          <%= notice %>
+        </div>
+      <% end %>
       <%= yield %>
     </div>
     

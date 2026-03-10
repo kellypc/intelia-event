@@ -8,29 +8,32 @@
 
 <%= f.hidden_field :current_step, value: 2 %>
 
-<div>
-<%= f.label :street, "Rua" %>
-<%= f.text_field :street %>
-</div>
+<div class="row">
+    <div class="input-field col s4">
+        <%= f.text_field :cep %>
+        <%= f.label :cep %>
+    </div>
 
-<div>
-<%= f.label :number, "Número" %>
-<%= f.text_field :number %>
-</div>
+    <div class="input-field col s8">
+        <%= f.text_field :street %>
+        <%= f.label :street, "Rua" %>
+    </div>
 
-<div>
-<%= f.label :cep, "CEP" %>
-<%= f.text_field :cep %>
-</div>
+    <div class="input-field col s4">
+        <%= f.text_field :number %>
+        <%= f.label :number, "Número" %>
+    </div>
 
-<div>
-<%= f.label :city, "Cidade" %>
-<%= f.text_field :city %>
-</div>
+    <div class="input-field col s4">
+        <%= f.text_field :city %>
+        <%= f.label :city, "Cidade" %>
+    </div>
 
-<div>
-<%= f.label :state, "Estado" %>
-<%= f.text_field :state %>
+    <div class="input-field col s4">
+        <%= f.text_field :state %>
+        <%= f.label :state, "Estado" %>
+    </div>
+
 </div>
 
 <%= f.submit "Próximo" %>

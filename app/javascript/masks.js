@@ -1,19 +1,46 @@
-document.addEventListener("turbo:load", () => {
+console.log("Masks carregada")
 
-  const cep = document.querySelector("#registration_cep")
-  const phone = document.querySelector("#registration_phone")
-  const mobile = document.querySelector("#registration_mobile")
+document.addEventListener("turbo:load", function () {
 
-  if (cep) {
-    Inputmask("99999-999").mask(cep)
+  console.log("JS carregado")
+
+  const cepField = document.getElementById("registration_cep")
+
+  if (!cepField) {
+    console.log("CEP não encontrado")
+    return
   }
 
-  if (phone) {
-    Inputmask("(99) 9999-9999").mask(phone)
-  }
+  console.log("CEP encontrado")
 
-  if (mobile) {
-    Inputmask("(99) 99999-9999").mask(mobile)
-  }
+  cepField.addEventListener("blur", function () {
+
+    console.log("Evento blur disparou")
+
+    const cep = cepField.value.replace(/\D/g, "")
+
+    console.log("CEP digitado:", cep)
+
+    if (cep.length !== 8) return
+
+    fetch(`https://viacep.com.br/ws/${cep}/json/`)
+      .then(response => response.json())
+      .then(data => {
+
+        console.log("Resposta ViaCEP:", data)
+
+        if (data.erro) return
+
+        document.getElementById("registration_street").value = data.logradouro
+        document.getElementById("registration_city").value = data.localidade
+        document.getElementById("registration_state").value = data.uf
+
+        if (window.M) {
+          M.updateTextFields()
+        }
+
+      })
+
+  })
 
 })

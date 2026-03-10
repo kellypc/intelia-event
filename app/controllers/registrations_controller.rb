@@ -19,6 +19,8 @@ class RegistrationsController < ApplicationController
 
   def update
     if @registration.update(registration_params)
+      flash[:notice] = "Dados salvos com sucesso!"
+
       case @registration.current_step
       when 1
         @registration.update(current_step: 2)
